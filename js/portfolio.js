@@ -23,6 +23,7 @@ async function loadPortfolio() {
 
     renderPhotoGallery(projects);
     renderVideoGallery(projects);
+    bindReveal();
   } catch (error) {
     photoGallery.innerHTML = '<p class="portfolio-status">Не удалось загрузить портфолио.</p>';
     videoGallery.innerHTML = '<p class="portfolio-status">Не удалось загрузить видео.</p>';
@@ -42,19 +43,15 @@ function renderPhotoGallery(projects) {
     return;
   }
 
-  photos.forEach((project) => {
+  photos.forEach((project, index) => {
     const card = document.createElement("article");
     card.className = "media-card";
-    card.innerHTML = `
-      <figure class="media-card__frame">
-        <img src="${project.cover}" alt="${project.alt}" loading="lazy" width="900" height="1125">
-      </figure>
-      <div class="media-card__body">
-        <span>${project.year || ""}</span>
-        <h3>${project.title}</h3>
-        <p>${project.summary}</p>
-      </div>
-    `;
+    card.dataset.reveal = "";
+    card.append(
+      createLabel(`PHOTO ${String(index + 1).padStart(2, "0")}`, "media-card__label"),
+      createImageFigure(project),
+      createBody(project, "media-card__body"),
+    );
     photoGallery.append(card);
   });
 }
@@ -71,27 +68,91 @@ function renderVideoGallery(projects) {
     return;
   }
 
-  videos.forEach((project) => {
+  videos.forEach((project, index) => {
     const card = document.createElement("article");
     card.className = "video-card";
-    card.innerHTML = `
-      <video
-        src="${project.video}"
-        poster="${project.cover}"
-        controls
-        muted
-        playsinline
-        preload="metadata"
-        aria-label="${project.title}"
-      ></video>
-      <div class="video-card__body">
-        <span>${project.year || ""}</span>
-        <h3>${project.title}</h3>
-        <p>${project.summary}</p>
-      </div>
-    `;
+    card.dataset.reveal = "";
+    card.append(
+      createLabel(`VIDEO ${String(index + 1).padStart(2, "0")}`, "video-card__label"),
+      createVideo(project),
+      createBody(project, "video-card__body"),
+    );
     videoGallery.append(card);
   });
+}
+
+function createLabel(text, className) {
+  const label = document.createElement("span");
+  label.className = className;
+  label.textContent = text;
+  return label;
+}
+
+function createImageFigure(project) {
+  const figure = document.createElement("figure");
+  figure.className = "media-card__frame";
+
+  const image = document.createElement("img");
+  image.src = project.cover;
+  image.alt = project.alt || project.title;
+  image.loading = "lazy";
+  image.width = 900;
+  image.height = 1125;
+
+  figure.append(image);
+  return figure;
+}
+
+function createVideo(project) {
+  const video = document.createElement("video");
+  video.src = project.video;
+  video.poster = project.cover;
+  video.controls = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("aria-label", project.title);
+  return video;
+}
+
+function createBody(project, className) {
+  const body = document.createElement("div");
+  body.className = className;
+
+  const meta = document.createElement("span");
+  meta.textContent = project.year || "Selected";
+
+  const title = document.createElement("h3");
+  title.textContent = project.title;
+
+  const summary = document.createElement("p");
+  summary.textContent = project.summary;
+
+  body.append(meta, title, summary);
+  return body;
+}
+
+function bindReveal() {
+  const revealItems = document.querySelectorAll("[data-reveal]:not(.is-visible)");
+
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
 }
 
 initPortfolioPage();

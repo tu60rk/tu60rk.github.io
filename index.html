@@ -44,9 +44,9 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-reveal>
         <div class="hero__content">
-          <p class="section-number">01 / Studio</p>
+          <p class="section-number">Frame 01 / Creative lab</p>
           <h1 id="hero-title">AI visuals for brands</h1>
           <p class="hero__lead">
             Создаю визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей.
@@ -57,19 +57,37 @@
           </div>
         </div>
 
-        <figure class="hero__media">
-          <img
-            src="assets/images/hero-campaign.png"
-            alt="Абстрактная AI-кампания с металлическими формами, тканью и студийным светом"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          >
-          <figcaption>AI campaign direction, concept, stills and motion prompts.</figcaption>
-        </figure>
+        <div class="hero__lab" aria-label="Визуальная доска проекта">
+          <figure class="hero__media">
+            <span class="frame-label">F-01 / campaign still</span>
+            <img
+              src="assets/images/hero-campaign.png"
+              alt="Абстрактная AI-кампания с металлическими формами, тканью и студийным светом"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+            >
+            <figcaption>AI campaign direction, concept, stills and motion prompts.</figcaption>
+          </figure>
+          <div class="hero__strip" aria-hidden="true">
+            <img src="assets/images/portfolio/beauty-launch.png" alt="">
+            <img src="assets/images/portfolio/fashion-motion.png" alt="">
+            <img src="assets/images/portfolio/tech-branding.png" alt="">
+          </div>
+          <dl class="hero__meta">
+            <div>
+              <dt>Output</dt>
+              <dd>photo / video / key visual</dd>
+            </div>
+            <div>
+              <dt>Format</dt>
+              <dd>campaign board + social pack</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
-      <section class="about section-grid" id="about" aria-labelledby="about-title">
+      <section class="about section-grid" id="about" aria-labelledby="about-title" data-reveal>
         <div class="section-heading">
           <p class="section-number">02 / About</p>
           <h2 id="about-title">Обо мне</h2>
@@ -86,24 +104,24 @@
         </div>
       </section>
 
-      <section class="services" id="services" aria-labelledby="services-title">
+      <section class="services" id="services" aria-labelledby="services-title" data-reveal>
         <div class="section-heading section-heading--wide">
           <p class="section-number">03 / Directions</p>
           <h2 id="services-title">Направления</h2>
         </div>
 
         <div class="service-list" role="list">
-          <article class="service-card" role="listitem">
+          <article class="service-card" role="listitem" data-reveal>
             <span class="service-card__index">01</span>
             <h3>AI-фото для брендов</h3>
             <p>Предметные и fashion-визуалы для сайтов, маркетплейсов, презентаций и запусков.</p>
           </article>
-          <article class="service-card" role="listitem">
+          <article class="service-card" role="listitem" data-reveal>
             <span class="service-card__index">02</span>
             <h3>AI-видео и reels</h3>
             <p>Короткие ролики, промо-сторис и motion-направление для социальных сетей.</p>
           </article>
-          <article class="service-card" role="listitem">
+          <article class="service-card" role="listitem" data-reveal>
             <span class="service-card__index">03</span>
             <h3>Визуальная концепция</h3>
             <p>Moodboard, стиль кампании, референсы, промпт-система и визуальная логика серии.</p>
@@ -111,12 +129,12 @@
         </div>
       </section>
 
-      <section class="proof-band" aria-labelledby="proof-title">
+      <section class="proof-band" aria-labelledby="proof-title" data-reveal>
         <h2 id="proof-title">Работала с брендами и командами в beauty, fashion, lifestyle и tech.</h2>
         <p>Для v1 этот блок можно заменить реальными брендами, когда будет готов список для публикации.</p>
       </section>
 
-      <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <section class="portfolio portfolio--sheet" id="portfolio" aria-labelledby="portfolio-title" data-reveal>
         <div class="section-heading section-heading--portfolio">
           <div>
             <p class="section-number">04 / Selected work</p>
@@ -133,13 +151,13 @@
         <div class="portfolio-status" role="status" data-portfolio-status>
           Загружаю проекты...
         </div>
-        <div class="portfolio-grid" data-portfolio-grid></div>
+        <div class="portfolio-grid" data-portfolio-grid aria-label="Selected frames"></div>
         <div class="portfolio-more">
           <a class="button button--ghost" href="portfolio.html">Открыть всю вкладку портфолио</a>
         </div>
       </section>
 
-      <section class="contact" id="contacts" aria-labelledby="contact-title">
+      <section class="contact" id="contacts" aria-labelledby="contact-title" data-reveal>
         <div class="contact__content">
           <p class="section-number">05 / Contacts</p>
           <h2 id="contact-title">Обсудим визуал для вашего запуска</h2>

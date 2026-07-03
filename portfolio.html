@@ -42,16 +42,24 @@
     </header>
 
     <main id="main">
-      <section class="portfolio-hero" aria-labelledby="portfolio-page-title">
-        <p class="section-number">Portfolio / AI visuals</p>
-        <h1 id="portfolio-page-title">Портфолио</h1>
-        <p>
-          Подборка AI-фото и коротких видео для брендов. Чтобы добавить новую работу, положите
-          файл в <code>assets/</code> и опишите проект в <code>data/portfolio.json</code>.
-        </p>
+      <section class="portfolio-hero" aria-labelledby="portfolio-page-title" data-reveal>
+        <div class="portfolio-hero__copy">
+          <p class="section-number">Portfolio / AI visuals</p>
+          <h1 id="portfolio-page-title">Портфолио</h1>
+          <p>
+            Подборка AI-фото и коротких видео для брендов. Чтобы добавить новую работу, положите
+            файл в <code>assets/</code> и опишите проект в <code>data/portfolio.json</code>.
+          </p>
+        </div>
+        <aside class="portfolio-hero__rail" aria-label="Структура портфолио">
+          <span>PHOTO 02</span>
+          <span>VIDEO 02</span>
+          <span>JSON SOURCE</span>
+          <span>GITHUB PAGES READY</span>
+        </aside>
       </section>
 
-      <section class="media-section" aria-labelledby="photo-gallery-title">
+      <section class="media-section media-section--editorial" aria-labelledby="photo-gallery-title" data-reveal>
         <div class="section-heading section-heading--wide">
           <div>
             <p class="section-number">01 / Photo</p>
@@ -62,7 +70,7 @@
         <div class="media-grid" data-photo-gallery></div>
       </section>
 
-      <section class="media-section media-section--dark" aria-labelledby="video-gallery-title">
+      <section class="media-section media-section--dark" aria-labelledby="video-gallery-title" data-reveal>
         <div class="section-heading section-heading--wide">
           <div>
             <p class="section-number">02 / Video</p>

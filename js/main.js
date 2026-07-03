@@ -86,6 +86,7 @@ function init() {
   bindNavigation();
   bindFilters();
   bindModal();
+  bindReveal();
   updateHeader();
   if (selectors.portfolioGrid && selectors.portfolioStatus) {
     loadProjects();
@@ -194,14 +195,20 @@ function renderProjects() {
   }
 
   const fragment = document.createDocumentFragment();
-  visibleProjects.forEach((project) => fragment.append(createProjectCard(project)));
+  visibleProjects.forEach((project, index) => fragment.append(createProjectCard(project, index)));
   selectors.portfolioGrid.append(fragment);
+  bindReveal(selectors.portfolioGrid);
 }
 
-function createProjectCard(project) {
+function createProjectCard(project, index = 0) {
   const card = document.createElement("article");
   card.className = "project-card";
   card.dataset.projectId = project.id;
+  card.dataset.reveal = "";
+
+  const frame = document.createElement("span");
+  frame.className = "project-card__frame";
+  frame.textContent = `FRAME ${String(index + 1).padStart(2, "0")}`;
 
   const media = document.createElement("figure");
   media.className = "project-card__media";
@@ -228,7 +235,12 @@ function createProjectCard(project) {
 
   const meta = document.createElement("span");
   meta.className = "project-card__meta";
-  meta.innerHTML = `<span>${categoryLabels[project.category] || project.category}</span><span>${project.year || ""}</span>`;
+  const type = document.createElement("span");
+  type.className = "project-card__type";
+  type.textContent = categoryLabels[project.category] || project.category;
+  const year = document.createElement("span");
+  year.textContent = project.year || "";
+  meta.append(type, year);
 
   const action = document.createElement("button");
   action.className = "project-card__action";
@@ -237,7 +249,7 @@ function createProjectCard(project) {
   action.addEventListener("click", () => openProject(project, action));
 
   body.append(title, summary, meta, action);
-  card.append(media, body);
+  card.append(frame, media, body);
   return card;
 }
 
@@ -317,6 +329,35 @@ function createTags(tags) {
     item.textContent = tag;
     return item;
   });
+}
+
+function bindReveal(root = document) {
+  const revealItems = [...root.querySelectorAll("[data-reveal]")].filter(
+    (item) => !item.classList.contains("is-visible"),
+  );
+
+  if (!revealItems.length) {
+    return;
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
 }
 
 init();
