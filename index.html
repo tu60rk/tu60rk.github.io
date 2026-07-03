@@ -1,318 +1,181 @@
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>School-Table</title>
+  <head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="css/bootstrap-select.min.css">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-</head>
+    <title>AI Visuals Studio - AI visuals for brands</title>
+    <meta
+      name="description"
+      content="AI Visuals Studio создает визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей."
+    >
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Visuals Studio - AI visuals for brands">
+    <meta
+      property="og:description"
+      content="Визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей."
+    >
+    <meta property="og:image" content="assets/images/hero-campaign.png">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" type="module"></script>
+  </head>
   <body>
-    <div class="menu">
-        <!-- <a class="menu-link">Войти
-            <img class = "icon-login" src="{% static 'lending/img/icon-login.png' %}">
-        </a> -->
-        <a class="menu-link" onclick="open_menu()">Настройки
-            <img class = "icon-setting" src="img/icon-setting.png">
-        </a>
-    </div>
-    <a name="start-main"></a>
-    <section class="landing-main-start">
-        <div class="landing-section-content">
-          <h1 class="brand">Школьное расписание</br>в несколько кликов!</h1>
-          <p class="landing-main-text">
-            Используя данное приложение, вы получите школьное расписание в нужном Вам виде.</br>Быстро. Просто. Удобно.
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header" data-site-header>
+      <a class="brand-mark" href="#top" aria-label="AI Visuals Studio">
+        <span class="brand-mark__symbol" aria-hidden="true">AV</span>
+        <span class="brand-mark__text">AI Visuals Studio</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle__line"></span>
+        <span class="sr-only">Открыть меню</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-site-nav>
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <p class="section-number">01 / Studio</p>
+          <h1 id="hero-title">AI visuals for brands</h1>
+          <p class="hero__lead">
+            Создаю визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей.
           </p>
-          <div class="main-container margin-bottom-20">
-            <a href="#subjects" class="sub-btn act-btn">Построить расписание</a>
-            <form id="use_data" method="post" class="style-btn">
-                <div id="info-user-first" class="info-user"></div>
-                <input class='not-display' type="text" name="algorithm" value="False"/>
-                <button href="#" class="sub-btn act-btn" type="submit">Использовать последние данные</button>
-            </form>
+          <div class="hero__actions" aria-label="Быстрые действия">
+            <a class="button button--primary" href="portfolio.html">Смотреть портфолио</a>
+            <a class="button button--ghost" href="#contacts">Связаться</a>
           </div>
-          <div id="havt-data" class="information"></div>
-      </div>
-    </section>
-    <div class="main-container">
-        <div class="landing-nav-right">
-            <div class="nav-item nav-item-one">
-                <a href="#subjects" class="nav-p">
-                    <p>Предметы</p>
-                    <div class="nav-circle">1</div>
-                </a>
-                <div class="nav-line nav-line-one"></div>
-            </div>
-            <div class="nav-item nav-item-two">
-                <a href="#teachers" onclick="update_lvl('subject')" class="nav-p">
-                    <p>Преподаватели</p>
-                    <div class="nav-circle">2</div>
-                </a>
-                <div class="nav-line nav-line-two"></div>
-            </div>
-            <div class="nav-item nav-item-three">
-                <a href="#classes" onclick="update_lvl('teacher')" class="nav-p">
-                    <p>Классы</p>
-                    <div class="nav-circle">3</div>
-                </a>
-                <div class="nav-line nav-line-three"></div>
-            </div>
-            <div class="nav-item nav-item-four">
-                <a href="#courses" onclick="update_lvl('classes')" class="nav-p">
-                    <p>Курсы</p>
-                    <div class="nav-circle">4</div>
-                </a>
-                <div class="nav-line nav-line-four"></div>
-            </div>
-            <!-- <div class="nav-item nav-item-five">
-                <a href="#option" class="nav-p">Дополнительные настройки</a>
-                <div class="nav-circle">
-                    <p>5</p>
-                    <div class="nav-line nav-line-five"></div>
-                </div>
-            </div> -->
-            <div class="nav-item nav-item-six">
-                <a href="#finish" class="nav-p">
-                    <p>Результат</p>
-                    <div class="nav-circle">5</div>
-                    <!-- <div class="nav-line nav-line-six"></div> -->
-                </a>
-            </div>
         </div>
-        <form id="main_form" class="main_form" method="post">
-            <div class="setting">
-                <div class="triagle"></div>
-                <div class="setting-block">
-                    <p class="setting-block-text">Стандартная настройка</p>
-                    <label class="switch">
-                        <input name="standart-setting" type="checkbox" checked>
-                        <span class="slider round"></span>
-                    </label>
-                </div>
-                <div class="setting-block">
-                    <p class="setting-block-text">Оптимизировать расписание</p>
-                    <label class="switch">
-                        <input name="optim-algorithm" type="checkbox">
-                        <span class="slider round"></span>
-                    </label>
-                </div>
-                <div class="setting-block">
-                    <p class="setting-block-text">Время работы алгоритма:</p>
-                    <div>
-                        <input name="algorithm-time" class="algorithm-time" type="text" placeholder="30" pattern = "[0-9]" maxlength="2">
-                        <label>мин.</label>
-                    </div>
-                </div>
-            </div>
-            <div id="info-user-second" class="info-user"></div>
-            <input class='not-display' type="text" name="algorithm" value="True"/>
-            <section class="landing-choose-subjects">
-                <a name="subjects"></a>
-                <h1 class="h1">Добавь предметы
-                    <!-- <svg class="icon-info"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                        fill="black"/>
-                    </svg> -->
-                </h1>
-                <div class="info-text">Составьте список из предметов, которые преподают в вашей школе</div>
-                <div class="help-button">
-                    <a class="sub-btn act-btn margin-right" id="addstandartlessons">Добавить предметы автоматически</a>
-                    <a class="sub-btn pas-btn" onclick="delAllInput('input-subject-')">Удалить все</a>
-                </div>
-                <div class="boxer">
-                    <div id="input-subject">
-                        <div id="input-subject-0" class="item">
-                            <div class="input-subject">
-                                    <input type="text" name="subject" class="subject-name" value="" placeholder="Название предмета" pattern = "^[А-Яа-яЁё\s]+$">
-                            </div>
-                            <div class="psevdo-trash"></div>
-                        </div>
-                    </div>
-                    <div class="item">
-                        <div class="input-psevdo"></div>
-                        <div class="counter-add-circle" onclick="addInputSubject()"><div class="counter-add-plus"></div></div>
-                    </div>
-                </div>
-                <div class="btn-next">
-                    <a href="#start-main" class="sub-btn pas-btn margin-right">назад</a>
-                    <a href="#teachers" onclick="update_lvl('subject')" id="#btnLoad" class="sub-btn act-btn">далее</a>
-                </div>
-            </section>
-            <section class="landing-choose-teachers">
-                <a name="teachers"></a>
-                <h1 class="h1">Добавь преподавателей
-                    <!-- <svg class="icon-info"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                        fill="black"/>
-                    </svg> -->
-                </h1>
-                <div class="info-text">Добавьте преподавателей и соотвествующие предметы, которые они ведут</div>
-                <div class="help-button">
-                    <a class="sub-btn pas-btn" onclick="delAllInput('input-teacher-')">Удалить все</a>
-                </div>
-                <div class="boxer">
-                    <div id="input-teacher">
-                        <div id="input-teacher-0" class="item">
-                            <div class="input-teacher">
-                                    <input type="text" class="teacher-name-first" name="teacher" value="" placeholder="Романов Роман Алексеевич" pattern = "^[а-яА-ЯЁё ]+$" required>
-                                    <select class="list-of-subjects-using-select" name="teacher-subject" required multiple title="Выберите предметы..." data-selected-text-format="count > 2" data-size="5" data-actions-box="true" data-live-search="true" data-header="Готово" data-width="250px"></select> <!-- data-actions-box="true" -->
-                            </div>
-                            <div class="psevdo-trash"></div>
-                        </div>
-                    </div>
-                    <div class="item">
-                        <div class="input-psevdo"></div>
-                        <div class="counter-add-circle" onclick="addInputTeacher()"><div class="counter-add-plus"></div></div>
-                    </div>
-                </div>
-                <div class="btn-next">
-                    <a href="#subjects" class="sub-btn pas-btn margin-right">назад</a>
-                    <a href="#classes" onclick="update_lvl('teacher')" class="sub-btn act-btn">далее</a>
-                </div>
-            </section>
-            <section class="landing-choose-classes">
-                <a name="classes"></a>
-                <h1 class="h1">Добавь классы
-                    <!-- <svg class="icon-info"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                        fill="black"/>
-                    </svg> -->
-                </h1>
-                <div class="info-text">Добавте название классов вашей школы, укажите максимальное кол-во уроков в день, которое может быть у соответствующего класса, а так же кол-во учебных дней в неделю</div>
-                <div class="help-button">
-                    <a class="sub-btn pas-btn" onclick="delAllInput('input-classes-')">Удалить все</a>
-                </div>
-                <div class="boxer">
-                    <div id="input-classes">
-                        <div id="input-classes-0" class="item">
-                            <div class="input-classes">
-                                    <input type="text" class="classes-name-number" name="class_number" value="" placeholder="5" pattern="[0-9]{1,2}" required>
-                                    <input type="text" class="classes-name-letter" name="class_letter" value="" placeholder="А" pattern="[А-Яа-я]{1}" required>
-                                    <!-- <div>
-                                        <span class="description-text">кол-во уроков в день:</span>
-                                        <select class="choose-count" name="classes-max-lessons" required title="кол-во уроков в день..." data-size="5">
-                                            <option value="4" selected>4</option>
-                                            <option value="5">5</option>
-                                            <option value="6">6</option>
-                                            <option value="7">7</option>
-                                            <option value="8">8</option>
-                                        </select>
-                                        <select name="classes-max-lessons" class="choose-count">
-                                            <option value="4" selected>4</option>
-                                            <option value="5">5</option>
-                                            <option value="6">6</option>
-                                            <option value="7">7</option>
-                                            <option value="8">8</option>
-                                        </select>
-                                    </div> -->
-                                    <div>
-                                        <span class="description-text">кол-во уч. дней в неделю:</span>
-                                        <select name="classes-study-day" class="choose-count" required>
-                                            <option value="5" selected>5</option>
-                                            <option value="6">6</option>
-                                        </select>
-                                    </div>
-                            </div>
-                            <div class="psevdo-trash"></div>
-                        </div>
-                    </div>
-                    <div class="item">
-                        <div class="input-psevdo"></div>
-                        <div class="counter-add-circle" onclick="addInputClasses()"><div class="counter-add-plus"></div></div>
-                    </div>
-                </div>
-                <div class="btn-next">
-                    <a href="#teachers" class="sub-btn pas-btn margin-right">назад</a>
-                    <a href="#courses" onclick="update_lvl('classes')" class="sub-btn act-btn">далее</a>
-                </div>
-            </section>
-            <section class="landing-choose-courses">
-                <a name="courses"></a>
-                <h1 class="h1">Добавь курсы
-                    <!-- <svg class="icon-info"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                        fill="black"/>
-                    </svg> -->
-                </h1>
-                <div class="info-text">Сперва - выберите класс, затем определите преподавателей и предметы, которые они будут вести у этого класса, а так же укажите количество этих предметов в неделю</div>
-                <div>
-                    <p class="standart-p">Выберите класс ниже:</p>
-                    <div id = "avaliable-classes" class="avaliable-classes"></div>
-                </div>
-                <div id="box-courses" class="boxer"></div>
-                <div class="btn-next">
-                    <a href="#classes" class="sub-btn pas-btn margin-right">назад</a>
-                    <button href="#finish" type="submit" class="sub-btn act-btn">готово</button>
-                </div>
-            </section>
-            <!-- <section class="landing-choose-option">
-                <a name="option"></a>
-                <div>
-                    <div>
-                        <h1>Настройки
-                            <svg class="icon-info"
-                                viewBox="0 0 20 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                                fill="black"/>
-                            </svg>
-                        </h1>
-                    </div>
-                    <div class="boxer">
-                    </div>
-                    <div class="btn-next">
-                        <a href="#courses" class="sub-btn pas-btn">назад</a>
-                        <button href="#finish" type="submit" class="sub-btn act-btn">готово</button>
-                    </div>
-                </div>
-            </section> -->
-            <div id="loading_box" class="preloader">
-                <div class="preloader__row">
-                  <div class="preloader__item"></div>
-                  <div class="preloader__item"></div>
-                </div>
-            </div>
-            <section class="landing-choose-finish">
-                <a name="finish"></a>
-                <h1 class="h1">Результат
-                    <!-- <svg class="icon-info"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 7H11V5H9V7ZM10 18C5.59 18 2 14.41 2 10C2 5.59 5.59 2 10 2C14.41 2 18 5.59 18 10C18 14.41 14.41 18 10 18ZM10 0C8.68678 0 7.38642 0.258658 6.17317 0.761205C4.95991 1.26375 3.85752 2.00035 2.92893 2.92893C1.05357 4.8043 0 7.34784 0 10C0 12.6522 1.05357 15.1957 2.92893 17.0711C3.85752 17.9997 4.95991 18.7362 6.17317 19.2388C7.38642 19.7413 8.68678 20 10 20C12.6522 20 15.1957 18.9464 17.0711 17.0711C18.9464 15.1957 20 12.6522 20 10C20 8.68678 19.7413 7.38642 19.2388 6.17317C18.7362 4.95991 17.9997 3.85752 17.0711 2.92893C16.1425 2.00035 15.0401 1.26375 13.8268 0.761205C12.6136 0.258658 11.3132 0 10 0ZM9 15H11V9H9V15Z"
-                            fill="black"/>
-                    </svg> -->
-                </h1>
-                <div class="boxer">
-                    <a id="link-link"></a>
-                </div>
-                <div class="btn-next">
-                    <a href="#courses" class="sub-btn pas-btn">назад</a>
-                </div>
-            </section>
-        </form>
+
+        <figure class="hero__media">
+          <img
+            src="assets/images/hero-campaign.png"
+            alt="Абстрактная AI-кампания с металлическими формами, тканью и студийным светом"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          >
+          <figcaption>AI campaign direction, concept, stills and motion prompts.</figcaption>
+        </figure>
+      </section>
+
+      <section class="about section-grid" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="section-number">02 / About</p>
+          <h2 id="about-title">Обо мне</h2>
+        </div>
+        <div class="about__body">
+          <p class="large-copy">
+            Я помогаю брендам превращать идею запуска в визуальную систему: от moodboard и AI-фото до
+            коротких роликов, контента для соцсетей и презентационных материалов.
+          </p>
+          <p>
+            В работе соединяю арт-дирекшн, насмотренность, промптинг и аккуратную постобработку. Поэтому
+            результат выглядит как продуманная съемка, а не случайная генерация.
+          </p>
+        </div>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="section-heading section-heading--wide">
+          <p class="section-number">03 / Directions</p>
+          <h2 id="services-title">Направления</h2>
+        </div>
+
+        <div class="service-list" role="list">
+          <article class="service-card" role="listitem">
+            <span class="service-card__index">01</span>
+            <h3>AI-фото для брендов</h3>
+            <p>Предметные и fashion-визуалы для сайтов, маркетплейсов, презентаций и запусков.</p>
+          </article>
+          <article class="service-card" role="listitem">
+            <span class="service-card__index">02</span>
+            <h3>AI-видео и reels</h3>
+            <p>Короткие ролики, промо-сторис и motion-направление для социальных сетей.</p>
+          </article>
+          <article class="service-card" role="listitem">
+            <span class="service-card__index">03</span>
+            <h3>Визуальная концепция</h3>
+            <p>Moodboard, стиль кампании, референсы, промпт-система и визуальная логика серии.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="proof-band" aria-labelledby="proof-title">
+        <h2 id="proof-title">Работала с брендами и командами в beauty, fashion, lifestyle и tech.</h2>
+        <p>Для v1 этот блок можно заменить реальными брендами, когда будет готов список для публикации.</p>
+      </section>
+
+      <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-heading section-heading--portfolio">
+          <div>
+            <p class="section-number">04 / Selected work</p>
+            <h2 id="portfolio-title">Последние проекты</h2>
+          </div>
+          <div class="filter-group" aria-label="Фильтр портфолио" data-filter-group>
+            <button class="filter-button is-active" type="button" data-filter="all">Все</button>
+            <button class="filter-button" type="button" data-filter="photo">AI-фото</button>
+            <button class="filter-button" type="button" data-filter="video">AI-видео</button>
+            <button class="filter-button" type="button" data-filter="branding">Брендинг</button>
+          </div>
+        </div>
+
+        <div class="portfolio-status" role="status" data-portfolio-status>
+          Загружаю проекты...
+        </div>
+        <div class="portfolio-grid" data-portfolio-grid></div>
+        <div class="portfolio-more">
+          <a class="button button--ghost" href="portfolio.html">Открыть всю вкладку портфолио</a>
+        </div>
+      </section>
+
+      <section class="contact" id="contacts" aria-labelledby="contact-title">
+        <div class="contact__content">
+          <p class="section-number">05 / Contacts</p>
+          <h2 id="contact-title">Обсудим визуал для вашего запуска</h2>
+          <p>
+            Напишите, какая задача стоит перед брендом: запуск продукта, серия AI-визуалов, ролик,
+            презентация или контент для соцсетей.
+          </p>
+        </div>
+        <address class="contact-links">
+          <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
+          <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="mailto:hello@example.com">Email</a>
+        </address>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 AI Visuals Studio</p>
+      <a href="#top">Наверх</a>
+    </footer>
+
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden data-project-modal>
+      <div class="project-modal__backdrop" data-modal-close></div>
+      <article class="project-modal__panel" tabindex="-1" data-modal-panel>
+        <button class="project-modal__close" type="button" aria-label="Закрыть проект" data-modal-close>
+          <span aria-hidden="true"></span>
+        </button>
+        <img src="" alt="" data-modal-image>
+        <div class="project-modal__content">
+          <p class="section-number" data-modal-category></p>
+          <h2 id="modal-title" data-modal-title></h2>
+          <p data-modal-summary></p>
+          <dl class="project-meta" data-modal-meta></dl>
+          <ul class="tag-list" data-modal-tags></ul>
+        </div>
+      </article>
     </div>
   </body>
-  <script src="js/jquery 3.5.1/jquery.min.js"></script>
-<script src="js/bootstrap/bootstrap.bundle.js"></script>
-<script src="js/bootstrap/bootstrap-select.min.js"></script>
-<script src="js/ajax.js"></script>
-<script src="js/subjects.js"></script>
-<script src="js/teachers.js"></script>
-<script src="js/classes.js"></script>
-<script src="js/courses.js"></script>
-<script src="js/main.js"></script>
 </html>

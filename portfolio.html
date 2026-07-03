@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Портфолио - AI Visuals Studio</title>
+    <meta
+      name="description"
+      content="Портфолио AI Visuals Studio: AI-фото, короткие видео и визуальные концепции для брендов."
+    >
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Портфолио - AI Visuals Studio">
+    <meta property="og:description" content="AI-фото и AI-видео для брендов, запусков и соцсетей.">
+    <meta property="og:image" content="assets/images/portfolio/beauty-launch.png">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" type="module"></script>
+    <script src="js/portfolio.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к портфолио</a>
+
+    <header class="site-header" data-site-header>
+      <a class="brand-mark" href="index.html#top" aria-label="AI Visuals Studio">
+        <span class="brand-mark__symbol" aria-hidden="true">AV</span>
+        <span class="brand-mark__text">AI Visuals Studio</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle__line"></span>
+        <span class="sr-only">Открыть меню</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-site-nav>
+        <a href="index.html#about">Обо мне</a>
+        <a href="index.html#services">Услуги</a>
+        <a href="portfolio.html" aria-current="page">Портфолио</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="portfolio-hero" aria-labelledby="portfolio-page-title">
+        <p class="section-number">Portfolio / AI visuals</p>
+        <h1 id="portfolio-page-title">Портфолио</h1>
+        <p>
+          Подборка AI-фото и коротких видео для брендов. Чтобы добавить новую работу, положите
+          файл в <code>assets/</code> и опишите проект в <code>data/portfolio.json</code>.
+        </p>
+      </section>
+
+      <section class="media-section" aria-labelledby="photo-gallery-title">
+        <div class="section-heading section-heading--wide">
+          <div>
+            <p class="section-number">01 / Photo</p>
+            <h2 id="photo-gallery-title">AI-фото</h2>
+          </div>
+          <p class="section-note">Предметные, lifestyle и campaign stills для брендов.</p>
+        </div>
+        <div class="media-grid" data-photo-gallery></div>
+      </section>
+
+      <section class="media-section media-section--dark" aria-labelledby="video-gallery-title">
+        <div class="section-heading section-heading--wide">
+          <div>
+            <p class="section-number">02 / Video</p>
+            <h2 id="video-gallery-title">AI-видео</h2>
+          </div>
+          <p class="section-note">Короткие motion-демо для reels, запусков и презентаций.</p>
+        </div>
+        <div class="video-grid" data-video-gallery></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 AI Visuals Studio</p>
+      <a href="index.html#contacts">Контакты</a>
+    </footer>
+  </body>
+</html>
