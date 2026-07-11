@@ -3,197 +3,216 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AI Visuals Studio - AI visuals for brands</title>
+    <title>AI Visuals Studio — визуальные концепции для брендов</title>
     <meta
       name="description"
-      content="AI Visuals Studio создает визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей."
+      content="AI-фото, короткие ролики и визуальные концепции для брендов, запусков и социальных сетей."
     >
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#f7f8f5">
+    <meta name="theme-color" content="#f1efe8">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="AI Visuals Studio - AI visuals for brands">
+    <meta property="og:title" content="AI Visuals Studio — визуальные концепции для брендов">
     <meta
       property="og:description"
-      content="Визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей."
+      content="AI-фото, короткие ролики и визуальные системы для запусков и социальных сетей."
     >
     <meta property="og:image" content="assets/images/hero-campaign.png">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/foundation.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <script src="js/main.js" type="module"></script>
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
 
     <header class="site-header" data-site-header>
-      <a class="brand-mark" href="#top" aria-label="AI Visuals Studio">
-        <span class="brand-mark__symbol" aria-hidden="true">AV</span>
-        <span class="brand-mark__text">AI Visuals Studio</span>
+      <a class="brand" href="#top" aria-label="AI Visuals Studio — на главную">
+        <span class="brand__monogram" aria-hidden="true">AV</span>
+        <span>AI Visuals Studio</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
         <span class="sr-only">Открыть меню</span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-site-nav>
+        <a href="#work">Проекты</a>
         <a href="#about">Обо мне</a>
         <a href="#services">Услуги</a>
-        <a href="portfolio.html">Портфолио</a>
-        <a href="#contacts">Контакты</a>
+        <a class="site-nav__contact" href="#contacts">Написать ↗</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title" data-reveal>
-        <div class="hero__content">
-          <p class="section-number">Frame 01 / Creative lab</p>
-          <h1 id="hero-title">AI visuals for brands</h1>
+      <section class="hero hero--mosaic" id="top" aria-labelledby="hero-title" data-hero-mosaic>
+        <div class="hero-mosaic" aria-hidden="true" data-hero-video-grid></div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+
+        <div class="hero__copy">
+          <p class="eyebrow">AI visual direction / still & motion</p>
+          <h1 id="hero-title"><span>Visuals</span><span>that move.</span></h1>
           <p class="hero__lead">
-            Создаю визуальные концепции, AI-фото и короткие ролики для брендов, запусков и соцсетей.
+            Создаю AI-фото и короткие ролики, которые делают визуальный язык бренда заметным и цельным.
           </p>
-          <div class="hero__actions" aria-label="Быстрые действия">
-            <a class="button button--primary" href="portfolio.html">Смотреть портфолио</a>
-            <a class="button button--ghost" href="#contacts">Связаться</a>
+          <div class="hero__actions">
+            <a class="button button--accent" href="#work">Смотреть проекты</a>
+            <a class="hero__contact" href="#contacts">Обсудить задачу ↗</a>
           </div>
         </div>
 
-        <div class="hero__lab" aria-label="Визуальная доска проекта">
-          <figure class="hero__media">
-            <span class="frame-label">F-01 / campaign still</span>
-            <img
-              src="assets/images/hero-campaign.png"
-              alt="Абстрактная AI-кампания с металлическими формами, тканью и студийным светом"
-              width="1536"
-              height="1024"
-              fetchpriority="high"
-            >
-            <figcaption>AI campaign direction, concept, stills and motion prompts.</figcaption>
-          </figure>
-          <div class="hero__strip" aria-hidden="true">
-            <img src="assets/images/portfolio/beauty-launch.png" alt="">
-            <img src="assets/images/portfolio/fashion-motion.png" alt="">
-            <img src="assets/images/portfolio/tech-branding.png" alt="">
-          </div>
-          <dl class="hero__meta">
-            <div>
-              <dt>Output</dt>
-              <dd>photo / video / key visual</dd>
-            </div>
-            <div>
-              <dt>Format</dt>
-              <dd>campaign board + social pack</dd>
-            </div>
-          </dl>
+        <div class="hero__playback">
+          <span aria-hidden="true">10 motion studies / loop</span>
+          <button type="button" aria-pressed="false" data-hero-video-toggle>Воспроизвести</button>
+          <span class="sr-only" role="status" aria-live="polite" data-hero-video-status></span>
         </div>
       </section>
 
-      <section class="about section-grid" id="about" aria-labelledby="about-title" data-reveal>
-        <div class="section-heading">
-          <p class="section-number">02 / About</p>
-          <h2 id="about-title">Обо мне</h2>
-        </div>
-        <div class="about__body">
-          <p class="large-copy">
-            Я помогаю брендам превращать идею запуска в визуальную систему: от moodboard и AI-фото до
-            коротких роликов, контента для соцсетей и презентационных материалов.
-          </p>
-          <p>
-            В работе соединяю арт-дирекшн, насмотренность, промптинг и аккуратную постобработку. Поэтому
-            результат выглядит как продуманная съемка, а не случайная генерация.
-          </p>
-        </div>
-      </section>
-
-      <section class="services" id="services" aria-labelledby="services-title" data-reveal>
-        <div class="section-heading section-heading--wide">
-          <p class="section-number">03 / Directions</p>
-          <h2 id="services-title">Направления</h2>
-        </div>
-
-        <div class="service-list" role="list">
-          <article class="service-card" role="listitem" data-reveal>
-            <span class="service-card__index">01</span>
-            <h3>AI-фото для брендов</h3>
-            <p>Предметные и fashion-визуалы для сайтов, маркетплейсов, презентаций и запусков.</p>
-          </article>
-          <article class="service-card" role="listitem" data-reveal>
-            <span class="service-card__index">02</span>
-            <h3>AI-видео и reels</h3>
-            <p>Короткие ролики, промо-сторис и motion-направление для социальных сетей.</p>
-          </article>
-          <article class="service-card" role="listitem" data-reveal>
-            <span class="service-card__index">03</span>
-            <h3>Визуальная концепция</h3>
-            <p>Moodboard, стиль кампании, референсы, промпт-система и визуальная логика серии.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="proof-band" aria-labelledby="proof-title" data-reveal>
-        <h2 id="proof-title">Работала с брендами и командами в beauty, fashion, lifestyle и tech.</h2>
-        <p>Для v1 этот блок можно заменить реальными брендами, когда будет готов список для публикации.</p>
-      </section>
-
-      <section class="portfolio portfolio--sheet" id="portfolio" aria-labelledby="portfolio-title" data-reveal>
-        <div class="section-heading section-heading--portfolio">
+      <section class="work section" id="work" aria-labelledby="work-title">
+        <header class="section-heading" data-reveal>
           <div>
-            <p class="section-number">04 / Selected work</p>
-            <h2 id="portfolio-title">Последние проекты</h2>
+            <p class="eyebrow">01 / Selected work</p>
+            <h2 id="work-title">Проекты, которые<br>говорят визуально</h2>
           </div>
-          <div class="filter-group" aria-label="Фильтр портфолио" data-filter-group>
-            <button class="filter-button is-active" type="button" data-filter="all">Все</button>
-            <button class="filter-button" type="button" data-filter="photo">AI-фото</button>
-            <button class="filter-button" type="button" data-filter="video">AI-видео</button>
-            <button class="filter-button" type="button" data-filter="branding">Брендинг</button>
-          </div>
+          <p class="section-heading__note">
+            От первого moodboard до финального кадра и движения — единая визуальная логика проекта.
+          </p>
+        </header>
+
+        <div class="filter-group" aria-label="Фильтр портфолио" data-filter-group data-reveal>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button class="filter-button" type="button" data-filter="photo" aria-pressed="false">AI-фото</button>
+          <button class="filter-button" type="button" data-filter="video" aria-pressed="false">AI-видео</button>
+          <button class="filter-button" type="button" data-filter="branding" aria-pressed="false">Брендинг</button>
         </div>
 
-        <div class="portfolio-status" role="status" data-portfolio-status>
-          Загружаю проекты...
-        </div>
-        <div class="portfolio-grid" data-portfolio-grid aria-label="Selected frames"></div>
-        <div class="portfolio-more">
-          <a class="button button--ghost" href="portfolio.html">Открыть всю вкладку портфолио</a>
+        <p class="portfolio-status" role="status" data-portfolio-status>Загружаю проекты...</p>
+        <div class="project-grid project-grid--featured" data-portfolio-grid></div>
+
+        <div class="section-action" data-reveal>
+          <a class="button button--outline" href="portfolio.html">Все проекты <span aria-hidden="true">↗</span></a>
+          <p>Фото, motion и визуальные системы в полном формате.</p>
         </div>
       </section>
 
-      <section class="contact" id="contacts" aria-labelledby="contact-title" data-reveal>
-        <div class="contact__content">
-          <p class="section-number">05 / Contacts</p>
-          <h2 id="contact-title">Обсудим визуал для вашего запуска</h2>
+      <aside class="proof" aria-label="Опыт и направления" data-reveal>
+        <p class="eyebrow">Selected industries</p>
+        <ul class="proof__list">
+          <li>Beauty</li>
+          <li>Fashion</li>
+          <li>Lifestyle</li>
+          <li>Tech</li>
+        </ul>
+        <p class="proof__note">Создаю для брендов и команд, которым важно выглядеть не как все.</p>
+      </aside>
+
+      <section class="about section" id="about" aria-labelledby="about-title">
+        <header class="about__heading" data-reveal>
+          <p class="eyebrow">02 / About & approach</p>
+          <h2 id="about-title">Не просто генерация.<br><em>Продуманный образ.</em></h2>
+        </header>
+        <div class="about__story" data-reveal>
+          <p class="about__lead">
+            Я помогаю брендам превращать идею запуска в выразительную визуальную систему — от
+            атмосферы и света до финальной серии кадров.
+          </p>
           <p>
-            Напишите, какая задача стоит перед брендом: запуск продукта, серия AI-визуалов, ролик,
-            презентация или контент для соцсетей.
+            В работе соединяю арт-дирекшн, насмотренность, промптинг и аккуратную постобработку.
+            Поэтому результат ощущается как цельная съемка, а не случайный набор генераций.
           </p>
         </div>
-        <address class="contact-links">
-          <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram</a>
-          <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
-          <a href="mailto:hello@example.com">Email</a>
+        <ol class="process" data-reveal>
+          <li><span>01</span><strong>Смысл</strong><p>Разбираю задачу, аудиторию и характер бренда.</p></li>
+          <li><span>02</span><strong>Направление</strong><p>Собираю moodboard, визуальные правила и сценарий.</p></li>
+          <li><span>03</span><strong>Production</strong><p>Создаю, отбираю и довожу фото или motion-серию.</p></li>
+        </ol>
+      </section>
+
+      <section class="services section" id="services" aria-labelledby="services-title">
+        <header class="section-heading section-heading--compact" data-reveal>
+          <div>
+            <p class="eyebrow">03 / Services</p>
+            <h2 id="services-title">Что можно<br>создать вместе</h2>
+          </div>
+        </header>
+
+        <div class="service-list">
+          <article class="service" data-reveal>
+            <span class="service__number">01</span>
+            <h3>AI-фото</h3>
+            <p>Campaign stills, предметные и fashion-визуалы для сайтов, презентаций и запусков.</p>
+            <span class="service__format">Still life / Fashion / Product</span>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service__number">02</span>
+            <h3>AI-видео</h3>
+            <p>Короткие имиджевые ролики, reels и motion-направление для социальных сетей.</p>
+            <span class="service__format">Reels / Teaser / Social motion</span>
+          </article>
+          <article class="service" data-reveal>
+            <span class="service__number">03</span>
+            <h3>Visual concept</h3>
+            <p>Moodboard, стиль кампании, key visuals и визуальная система для серии материалов.</p>
+            <span class="service__format">Direction / System / Key visual</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contacts" aria-labelledby="contact-title">
+        <div class="contact__copy" data-reveal>
+          <p class="eyebrow">04 / Start a project</p>
+          <h2 id="contact-title">Есть идея?<br><em>Дадим ей образ.</em></h2>
+          <p>Расскажите о бренде, задаче и желаемом формате — отвечу и предложу следующий шаг.</p>
+        </div>
+        <address class="contact__links" data-reveal>
+          <a href="https://t.me/" target="_blank" rel="noreferrer" data-contact="telegram">
+            <span>Telegram</span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://wa.me/" target="_blank" rel="noreferrer" data-contact="whatsapp">
+            <span>WhatsApp</span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="mailto:hello@example.com" data-contact="email">
+            <span>Email</span><span aria-hidden="true">↗</span>
+          </a>
         </address>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>© 2026 AI Visuals Studio</p>
-      <a href="#top">Наверх</a>
+      <a class="brand" href="#top"><span class="brand__monogram" aria-hidden="true">AV</span><span>AI Visuals Studio</span></a>
+      <p>© <span data-current-year>2026</span>. Visuals with intention.</p>
+      <a class="text-link" href="#top">Наверх ↑</a>
     </footer>
 
-    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden data-project-modal>
-      <div class="project-modal__backdrop" data-modal-close></div>
-      <article class="project-modal__panel" tabindex="-1" data-modal-panel>
-        <button class="project-modal__close" type="button" aria-label="Закрыть проект" data-modal-close>
-          <span aria-hidden="true"></span>
-        </button>
-        <img src="" alt="" data-modal-image>
-        <div class="project-modal__content">
-          <p class="section-number" data-modal-category></p>
-          <h2 id="modal-title" data-modal-title></h2>
-          <p data-modal-summary></p>
-          <dl class="project-meta" data-modal-meta></dl>
-          <ul class="tag-list" data-modal-tags></ul>
+    <section class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden data-project-viewer>
+      <button class="viewer__backdrop" type="button" aria-label="Закрыть проект" data-viewer-close></button>
+      <article class="viewer__panel" tabindex="-1" data-viewer-panel>
+        <header class="viewer__topbar">
+          <p data-viewer-category></p>
+          <button class="viewer__close" type="button" data-viewer-close>Закрыть <span aria-hidden="true">×</span></button>
+        </header>
+        <div class="viewer__layout">
+          <div class="viewer__media-column">
+            <div class="viewer__stage" data-ratio="portrait" data-viewer-stage></div>
+            <div class="viewer__controls">
+              <button type="button" data-viewer-previous aria-label="Предыдущий медиафайл">←</button>
+              <span data-viewer-counter>01 / 01</span>
+              <button type="button" data-viewer-next aria-label="Следующий медиафайл">→</button>
+            </div>
+          </div>
+          <div class="viewer__content">
+            <h2 id="viewer-title" data-viewer-title></h2>
+            <p class="viewer__summary" data-viewer-summary></p>
+            <ul class="viewer__meta" data-viewer-meta></ul>
+            <p class="viewer__caption" data-viewer-caption></p>
+          </div>
         </div>
       </article>
-    </div>
+    </section>
   </body>
 </html>

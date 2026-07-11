@@ -3,88 +3,108 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Портфолио - AI Visuals Studio</title>
+    <title>Портфолио — AI Visuals Studio</title>
     <meta
       name="description"
-      content="Портфолио AI Visuals Studio: AI-фото, короткие видео и визуальные концепции для брендов."
+      content="AI-фото, короткие видео и визуальные концепции AI Visuals Studio для брендов."
     >
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#f7f8f5">
+    <meta name="theme-color" content="#f1efe8">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Портфолио - AI Visuals Studio">
-    <meta property="og:description" content="AI-фото и AI-видео для брендов, запусков и соцсетей.">
+    <meta property="og:title" content="Портфолио — AI Visuals Studio">
+    <meta property="og:description" content="AI-фото, motion и визуальные системы для брендов.">
     <meta property="og:image" content="assets/images/portfolio/beauty-launch.png">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" type="module"></script>
+    <link rel="stylesheet" href="css/foundation.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <script src="js/portfolio.js" type="module"></script>
   </head>
-  <body>
+  <body class="portfolio-page">
     <a class="skip-link" href="#main">Перейти к портфолио</a>
 
     <header class="site-header" data-site-header>
-      <a class="brand-mark" href="index.html#top" aria-label="AI Visuals Studio">
-        <span class="brand-mark__symbol" aria-hidden="true">AV</span>
-        <span class="brand-mark__text">AI Visuals Studio</span>
+      <a class="brand" href="index.html#top" aria-label="AI Visuals Studio — на главную">
+        <span class="brand__monogram" aria-hidden="true">AV</span>
+        <span>AI Visuals Studio</span>
       </a>
-
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
         <span class="sr-only">Открыть меню</span>
       </button>
-
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация" data-site-nav>
         <a href="index.html#about">Обо мне</a>
         <a href="index.html#services">Услуги</a>
         <a href="portfolio.html" aria-current="page">Портфолио</a>
-        <a href="index.html#contacts">Контакты</a>
+        <a class="site-nav__contact" href="index.html#contacts">Написать ↗</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="portfolio-hero" aria-labelledby="portfolio-page-title" data-reveal>
-        <div class="portfolio-hero__copy">
-          <p class="section-number">Portfolio / AI visuals</p>
-          <h1 id="portfolio-page-title">Портфолио</h1>
-          <p>
-            Подборка AI-фото и коротких видео для брендов. Чтобы добавить новую работу, положите
-            файл в <code>assets/</code> и опишите проект в <code>data/portfolio.json</code>.
-          </p>
+      <section class="portfolio-hero" aria-labelledby="portfolio-title">
+        <p class="eyebrow" data-reveal>Selected archive / 2026</p>
+        <h1 id="portfolio-title" data-reveal>Portfolio<span aria-hidden="true">↘</span></h1>
+        <div class="portfolio-hero__intro" data-reveal>
+          <p>Коллекция визуальных миров: от единичного key visual до серии фото и короткого motion.</p>
+          <p class="portfolio-hero__hint">Наведите на motion-проект для превью или откройте кейс целиком.</p>
         </div>
-        <aside class="portfolio-hero__rail" aria-label="Структура портфолио">
-          <span>PHOTO 02</span>
-          <span>VIDEO 02</span>
-          <span>JSON SOURCE</span>
-          <span>GITHUB PAGES READY</span>
-        </aside>
       </section>
 
-      <section class="media-section media-section--editorial" aria-labelledby="photo-gallery-title" data-reveal>
-        <div class="section-heading section-heading--wide">
-          <div>
-            <p class="section-number">01 / Photo</p>
-            <h2 id="photo-gallery-title">AI-фото</h2>
+      <section class="archive section" aria-labelledby="archive-title">
+        <header class="archive__toolbar" data-reveal>
+          <h2 id="archive-title">Все проекты</h2>
+          <div class="filter-group" aria-label="Фильтр портфолио" data-filter-group>
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter-button" type="button" data-filter="photo" aria-pressed="false">AI-фото</button>
+            <button class="filter-button" type="button" data-filter="video" aria-pressed="false">AI-видео</button>
+            <button class="filter-button" type="button" data-filter="branding" aria-pressed="false">Брендинг</button>
           </div>
-          <p class="section-note">Предметные, lifestyle и campaign stills для брендов.</p>
-        </div>
-        <div class="media-grid" data-photo-gallery></div>
+        </header>
+        <p class="portfolio-status" role="status" data-portfolio-status>Загружаю проекты...</p>
+        <div class="project-grid project-grid--archive" data-all-projects></div>
       </section>
 
-      <section class="media-section media-section--dark" aria-labelledby="video-gallery-title" data-reveal>
-        <div class="section-heading section-heading--wide">
-          <div>
-            <p class="section-number">02 / Video</p>
-            <h2 id="video-gallery-title">AI-видео</h2>
-          </div>
-          <p class="section-note">Короткие motion-демо для reels, запусков и презентаций.</p>
-        </div>
-        <div class="video-grid" data-video-gallery></div>
+      <section class="portfolio-cta" aria-labelledby="portfolio-cta-title" data-reveal>
+        <p class="eyebrow">Your project can be next</p>
+        <h2 id="portfolio-cta-title">Создадим визуал,<br>который хочется досмотреть.</h2>
+        <a class="button button--accent" href="index.html#contacts">Написать по проекту ↗</a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>© 2026 AI Visuals Studio</p>
-      <a href="index.html#contacts">Контакты</a>
+      <a class="brand" href="index.html#top"><span class="brand__monogram" aria-hidden="true">AV</span><span>AI Visuals Studio</span></a>
+      <p>© <span data-current-year>2026</span>. Visuals with intention.</p>
+      <a class="text-link" href="index.html#contacts">Контакты ↗</a>
     </footer>
+
+    <section class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden data-project-viewer>
+      <button class="viewer__backdrop" type="button" aria-label="Закрыть проект" data-viewer-close></button>
+      <article class="viewer__panel" tabindex="-1" data-viewer-panel>
+        <header class="viewer__topbar">
+          <p data-viewer-category></p>
+          <button class="viewer__close" type="button" data-viewer-close>Закрыть <span aria-hidden="true">×</span></button>
+        </header>
+        <div class="viewer__layout">
+          <div class="viewer__media-column">
+            <div class="viewer__stage" data-ratio="portrait" data-viewer-stage></div>
+            <div class="viewer__controls">
+              <button type="button" data-viewer-previous aria-label="Предыдущий медиафайл">←</button>
+              <span data-viewer-counter>01 / 01</span>
+              <button type="button" data-viewer-next aria-label="Следующий медиафайл">→</button>
+            </div>
+          </div>
+          <div class="viewer__content">
+            <h2 id="viewer-title" data-viewer-title></h2>
+            <p class="viewer__summary" data-viewer-summary></p>
+            <ul class="viewer__meta" data-viewer-meta></ul>
+            <p class="viewer__caption" data-viewer-caption></p>
+          </div>
+        </div>
+      </article>
+    </section>
   </body>
 </html>

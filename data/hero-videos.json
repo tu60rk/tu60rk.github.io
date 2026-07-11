@@ -1,0 +1,92 @@
+[
+  {
+    "id": "hero-01",
+    "src": "assets/video/fashion-motion.mp4",
+    "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+    "alt": "Fashion motion study с тканью и металлическими формами",
+    "objectPosition": "42% 50%",
+    "startOffset": 0,
+    "mobileActive": false
+  },
+  {
+    "id": "hero-02",
+    "src": "assets/video/tech-branding.mp4",
+    "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+    "alt": "Motion-система для технологического бренда",
+    "objectPosition": "58% 50%",
+    "startOffset": 0.4,
+    "mobileActive": true
+  },
+  {
+    "id": "hero-03",
+    "src": "assets/video/fashion-motion.mp4",
+    "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+    "alt": "Fashion motion study, крупный план",
+    "objectPosition": "68% 50%",
+    "startOffset": 0.8,
+    "mobileActive": false
+  },
+  {
+    "id": "hero-04",
+    "src": "assets/video/tech-branding.mp4",
+    "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+    "alt": "Анимация визуальной айдентики",
+    "objectPosition": "35% 50%",
+    "startOffset": 1.2,
+    "mobileActive": true
+  },
+  {
+    "id": "hero-05",
+    "src": "assets/video/fashion-motion.mp4",
+    "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+    "alt": "Деталь fashion motion-серии",
+    "objectPosition": "52% 35%",
+    "startOffset": 1.6,
+    "mobileActive": false
+  },
+  {
+    "id": "hero-06",
+    "src": "assets/video/tech-branding.mp4",
+    "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+    "alt": "Tech branding motion study",
+    "objectPosition": "50% 65%",
+    "startOffset": 2,
+    "mobileActive": false
+  },
+  {
+    "id": "hero-07",
+    "src": "assets/video/fashion-motion.mp4",
+    "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+    "alt": "Динамический кадр fashion-кампании",
+    "objectPosition": "30% 50%",
+    "startOffset": 2.4,
+    "mobileActive": true
+  },
+  {
+    "id": "hero-08",
+    "src": "assets/video/tech-branding.mp4",
+    "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+    "alt": "Геометрическая motion-композиция",
+    "objectPosition": "70% 50%",
+    "startOffset": 2.8,
+    "mobileActive": false
+  },
+  {
+    "id": "hero-09",
+    "src": "assets/video/fashion-motion.mp4",
+    "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+    "alt": "Fashion motion, альтернативное кадрирование",
+    "objectPosition": "60% 60%",
+    "startOffset": 3.2,
+    "mobileActive": true
+  },
+  {
+    "id": "hero-10",
+    "src": "assets/video/tech-branding.mp4",
+    "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+    "alt": "Фрагмент tech motion-системы",
+    "objectPosition": "45% 40%",
+    "startOffset": 3.6,
+    "mobileActive": false
+  }
+]

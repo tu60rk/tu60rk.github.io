@@ -1,0 +1,152 @@
+@layer foundation {
+  :root {
+    color-scheme: light;
+    --color-bg: #f1efe8;
+    --color-paper: #fbfaf5;
+    --color-ink: #11110f;
+    --color-muted: #6c6a63;
+    --color-line: rgba(17, 17, 15, 0.18);
+    --color-line-light: rgba(255, 255, 255, 0.22);
+    --color-accent: #d1ff32;
+    --color-accent-deep: #b8ed12;
+    --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-editorial: Iowan Old Style, Baskerville, "Times New Roman", serif;
+    --page: min(1400px, calc(100vw - clamp(32px, 6vw, 96px)));
+    --header-height: 82px;
+    --section-space: clamp(92px, 11vw, 172px);
+    --radius: 3px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.is-locked {
+    overflow: hidden;
+  }
+
+  img,
+  video,
+  picture {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    color: inherit;
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  figure,
+  ul,
+  ol {
+    margin-top: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  h2 {
+    margin-bottom: 0;
+    font-size: clamp(48px, 7vw, 104px);
+    font-weight: 500;
+    letter-spacing: -0.065em;
+    line-height: 0.91;
+  }
+
+  h2 em {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+
+  h3 {
+    margin-bottom: 0;
+    font-size: clamp(28px, 3vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent-deep);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 12px;
+    left: 12px;
+    transform: translateY(-160%);
+    background: var(--color-accent);
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 180ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+

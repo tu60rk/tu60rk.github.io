@@ -65,11 +65,68 @@ assets/
   video/
 ```
 
-`index.html` отвечает за структуру страницы. `css/style.css` содержит дизайн-систему, layout и адаптив. `js/main.js` отвечает за небольшую интерактивность: мобильное меню, фильтры портфолио, модальные окна/просмотр проекта, загрузку `data/portfolio.json`.
+`index.html` отвечает за структуру главной страницы. CSS разделен по назначению: `foundation.css`, `layout.css`, `components.css`, `pages.css`, `motion.css` и `responsive.css`; короткий `style.css` фиксирует порядок cascade layers. Общие JS-модули загружают и нормализуют данные, создают карточки, управляют video preview и доступным просмотрщиком кейсов.
 
 Портфолио редактируется через `data/portfolio.json`: чтобы добавить работу, нужно добавить объект с названием, описанием, типом, превью и ссылками на медиа. Это совместимо с GitHub Pages, потому что браузер может читать статический JSON.
 
-Отдельная вкладка портфолио находится в `portfolio.html`. Фото берутся из поля `cover`, видео - из поля `video`. Для видео положите `.mp4` в `assets/video/`, укажите путь в `data/portfolio.json`, а в `cover` оставьте изображение-постер.
+Отдельная вкладка портфолио находится в `portfolio.html`. Один проект может содержать смешанную галерею фото и видео через поле `media`. Старые записи только с `cover` и `video` также поддерживаются.
+
+Минимальный пример проекта:
+
+```json
+{
+  "id": "project-id",
+  "title": "Project title",
+  "category": "video",
+  "summary": "Короткое описание проекта.",
+  "cover": "assets/images/portfolio/project.png",
+  "coverSources": {
+    "avif": "assets/images/portfolio/project.avif",
+    "webp": "assets/images/portfolio/project.webp"
+  },
+  "alt": "Осмысленное описание обложки",
+  "media": [
+    {
+      "type": "image",
+      "src": "assets/images/portfolio/project.png",
+      "sources": { "avif": "assets/images/portfolio/project.avif" },
+      "alt": "Описание кадра",
+      "ratio": "portrait",
+      "caption": "Key visual"
+    },
+    {
+      "type": "video",
+      "src": "assets/video/project.mp4",
+      "poster": "assets/images/portfolio/project-poster.jpg",
+      "alt": "Описание ролика",
+      "ratio": "portrait",
+      "caption": "Motion study"
+    }
+  ]
+}
+```
+
+Допустимые `ratio`: `portrait`, `landscape`, `square`. Для изображений используйте AVIF/WebP и оставляйте PNG/JPEG в `src` как fallback. Видео рекомендуется экспортировать в MP4/H.264, `yuv420p`, с fast-start; постер обязателен для быстрой первой отрисовки.
+
+Контактные ссылки временно собраны в `js/config.js`. Замените их на реальные значения перед публикацией.
+
+## Видеомозаика главной страницы
+
+Первый экран главной загружает десять слотов из `data/hero-videos.json`. Порядок объектов задает положение в editorial mosaic. Чтобы заменить демонстрационный ролик, обновите `src`, `poster` и `alt`; HTML и JS менять не требуется.
+
+```json
+{
+  "id": "hero-01",
+  "src": "assets/video/project.mp4",
+  "poster": "assets/images/portfolio/project-poster.jpg",
+  "alt": "Описание ролика",
+  "objectPosition": "50% 50%",
+  "startOffset": 0.6,
+  "mobileActive": true
+}
+```
+
+На desktop и tablet воспроизводятся все десять слотов. На mobile автоматически играют только четыре записи с `mobileActive: true`; остальные остаются постерами. Для production используйте MP4/H.264 с fast-start, длительностью 4–8 секунд и размером до 1 МБ, а постер держите в пределах 100 КБ.
 
 Если позже понадобится редактирование портфолио через UI без правки GitHub, нужно подключать внешний headless CMS или форму, которая пишет в репозиторий через GitHub API. На чистом GitHub Pages серверной админки не будет.
 

@@ -5,14 +5,28 @@
     "category": "photo",
     "summary": "AI-фото серия для запуска косметического продукта: обложки, still life и контент для сайта.",
     "cover": "assets/images/portfolio/beauty-launch.png",
-    "mediaType": "photo",
+    "coverSources": {
+      "avif": "assets/images/portfolio/beauty-launch.avif"
+    },
     "alt": "Глянцевая AI-композиция для beauty-запуска",
     "year": "2026",
     "client": "Beauty brand",
     "role": "AI photo direction",
     "tags": ["AI photo", "beauty", "campaign"],
     "featured": true,
-    "order": 1
+    "order": 1,
+    "media": [
+      {
+        "type": "image",
+        "src": "assets/images/portfolio/beauty-launch.png",
+        "sources": {
+          "avif": "assets/images/portfolio/beauty-launch.avif"
+        },
+        "alt": "Глянцевая AI-композиция для beauty-запуска",
+        "ratio": "portrait",
+        "caption": "Key visual для beauty-кампании"
+      }
+    ]
   },
   {
     "id": "fashion-motion",
@@ -20,15 +34,37 @@
     "category": "video",
     "summary": "Визуальное направление и кадры для короткого AI-ролика fashion-аксессуаров.",
     "cover": "assets/images/portfolio/fashion-motion.png",
+    "coverSources": {
+      "avif": "assets/images/portfolio/fashion-motion.avif"
+    },
     "video": "assets/video/fashion-motion.mp4",
-    "mediaType": "video",
     "alt": "Динамичный AI-кадр с тканью и металлическими формами",
     "year": "2026",
     "client": "Fashion team",
     "role": "AI video concept",
     "tags": ["AI video", "fashion", "reels"],
     "featured": true,
-    "order": 2
+    "order": 2,
+    "media": [
+      {
+        "type": "image",
+        "src": "assets/images/portfolio/fashion-motion.png",
+        "sources": {
+          "avif": "assets/images/portfolio/fashion-motion.avif"
+        },
+        "alt": "Ключевой кадр fashion motion-серии",
+        "ratio": "portrait",
+        "caption": "Campaign still"
+      },
+      {
+        "type": "video",
+        "src": "assets/video/fashion-motion.mp4",
+        "poster": "assets/images/portfolio/fashion-motion-poster.jpg",
+        "alt": "Короткий AI-ролик fashion-аксессуаров",
+        "ratio": "portrait",
+        "caption": "Motion study, 4 seconds"
+      }
+    ]
   },
   {
     "id": "tech-branding",
@@ -36,15 +72,37 @@
     "category": "branding",
     "summary": "Визуальная система для boutique tech-запуска: цвет, фактуры, композиции и key visuals.",
     "cover": "assets/images/portfolio/tech-branding.png",
+    "coverSources": {
+      "avif": "assets/images/portfolio/tech-branding.avif"
+    },
     "video": "assets/video/tech-branding.mp4",
-    "mediaType": "video",
     "alt": "Геометричная AI-композиция для tech-брендинга",
     "year": "2026",
     "client": "Tech product",
     "role": "Visual concept",
     "tags": ["branding", "key visual", "AI"],
-    "featured": false,
-    "order": 3
+    "featured": true,
+    "order": 3,
+    "media": [
+      {
+        "type": "image",
+        "src": "assets/images/portfolio/tech-branding.png",
+        "sources": {
+          "avif": "assets/images/portfolio/tech-branding.avif"
+        },
+        "alt": "Геометричная AI-композиция для tech-брендинга",
+        "ratio": "portrait",
+        "caption": "Identity key visual"
+      },
+      {
+        "type": "video",
+        "src": "assets/video/tech-branding.mp4",
+        "poster": "assets/images/portfolio/tech-branding-poster.jpg",
+        "alt": "Анимация визуальной системы tech-бренда",
+        "ratio": "portrait",
+        "caption": "Motion identity, 4 seconds"
+      }
+    ]
   },
   {
     "id": "lifestyle-series",
@@ -52,13 +110,27 @@
     "category": "photo",
     "summary": "Серия AI-визуалов для lifestyle-коммуникации: спокойный премиальный tabletop и social assets.",
     "cover": "assets/images/portfolio/lifestyle-series.png",
-    "mediaType": "photo",
+    "coverSources": {
+      "avif": "assets/images/portfolio/lifestyle-series.avif"
+    },
     "alt": "Премиальный AI still life для lifestyle-контента",
     "year": "2026",
     "client": "Lifestyle brand",
     "role": "Content series",
     "tags": ["social content", "AI photo", "lifestyle"],
     "featured": false,
-    "order": 4
+    "order": 4,
+    "media": [
+      {
+        "type": "image",
+        "src": "assets/images/portfolio/lifestyle-series.png",
+        "sources": {
+          "avif": "assets/images/portfolio/lifestyle-series.avif"
+        },
+        "alt": "Премиальный AI still life для lifestyle-контента",
+        "ratio": "portrait",
+        "caption": "Lifestyle campaign still"
+      }
+    ]
   }
 ]
